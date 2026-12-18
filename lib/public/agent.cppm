@@ -35,12 +35,14 @@ class Agent {
 	auto load_rulesets(fs::path const& json_path) -> bool;
 
 	/// \param path Path to file or directory.
-	/// \param sort_by Column to sort Records by.
-	auto execute(fs::path path, ColumnType sort_by = MetricType::Lines) -> ExitCode;
+	auto execute(fs::path path) -> ExitCode;
+
+	ColumnType sort_by{MetricType::Lines};
+	int max_depth{10};
 
   private:
 	void enqueue_file(fs::path path, fs::path root);
-	void enqueue_directory(fs::path const& path);
+	void enqueue_directory(fs::path const& path, int depth = 0);
 
 	void print_table(ColumnType sort_by);
 
@@ -50,5 +52,6 @@ class Agent {
 	CounterQueue m_counter_queue;
 
 	std::chrono::steady_clock::time_point m_start{};
+	fs::path m_root{};
 };
 } // namespace locc

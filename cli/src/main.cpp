@@ -51,14 +51,15 @@ class App {
 			}
 		}
 
-		auto sort_by = ColumnType{MetricType::Lines};
 		if (m_params.sort_by == "Category") {
-			sort_by = CategoryColumn{};
+			agent.sort_by = CategoryColumn{};
 		} else if (auto const metric_type = metric_type_name_map.to_enum(m_params.sort_by)) {
-			sort_by = *metric_type;
+			agent.sort_by = *metric_type;
 		}
 
-		return agent.execute(m_params.path, sort_by);
+		agent.max_depth = m_params.max_depth;
+
+		return agent.execute(m_params.path);
 	}
 
   private:
@@ -71,6 +72,7 @@ class App {
 					clap::named_option(m_params.exclude, "e,exclude", "comma-separated list of exclude substrings"),
 					clap::named_option(m_params.threads, "t,threads", "number of threads"),
 					clap::named_option(m_params.sort_by, "s,sort-by", "sort by (column name)"),
+					clap::named_option(m_params.max_depth, "d,max-depth", "max depth when recursing directories"),
 					clap::named_option(m_params.rulesets_path, "r,rulesets", "path to custom Rulesets JSON"),
 					clap::named_flag(m_params.no_excludes, "no-excludes", "remove built-in exclude substrings"),
 					clap::named_option(m_params.log_level, "l,log-level", "log level [error|warn|info]"),
@@ -89,6 +91,7 @@ class App {
 		std::string_view exclude{};
 		int threads{};
 		std::string_view sort_by{};
+		int max_depth{10};
 		std::string_view rulesets_path{};
 		bool no_excludes{};
 		std::string_view log_level{};
