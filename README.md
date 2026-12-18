@@ -4,6 +4,9 @@
 
 `locc` prints a small report summarising the counts of lines of code, given a path.
 
+> [!IMPORTANT]
+> Since v0.6, CI no longer builds for Windows, as the project now requires support for `import std`. As of 2026-12-18 only Clang 23+ with libstdc++ reliably builds such code. Consequently, releases only contain Linux builds.
+
 ## Usage
 
 Syntax:
