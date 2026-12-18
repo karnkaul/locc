@@ -9,3 +9,7 @@ target_link_libraries(${package_name}
 target_sources(${package_name} PRIVATE
   src/main.cpp
 )
+
+message(STATUS "[${package_name}] setting up install")
+include(GNUInstallDirs)
+install(TARGETS ${package_name})

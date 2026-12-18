@@ -1,0 +1,45 @@
+name: ci-release
+on:
+  push:
+    tags:
+      'v*'
+  workflow_dispatch:
+jobs:
+  build-and-publish:
+    strategy:
+      matrix:
+        platform: [x64-linux, arm64-linux]
+        include:
+          - platform: x64-linux
+            os: ubuntu-26.04
+            preset: ninja-clang
+            exe: locc
+            archive: x64-linux-locc-${{ github.ref_name }}.tar.xz
+          - platform: arm64-linux
+            os: ubuntu-26.04-arm
+            preset: ninja-clang
+            exe: locc
+            archive: arm64-linux-locc-${{ github.ref_name }}.tar.xz
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: init
+        run: |
+            wget https://apt.llvm.org/llvm.sh
+            chmod +x llvm.sh
+            sudo ./llvm.sh 23
+            sudo update-alternatives --remove-all clang
+            sudo update-alternatives --remove-all clang++
+            sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-23 10
+            sudo update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-23 10
+      - name: install
+        run: |
+            python scripts/installer.py --config=Release .
+            tar -acf ${{ matrix.archive }} bin/${{ matrix.exe }}
+      - name: release
+        uses: softprops/action-gh-release@v3.0.1
+        with:
+          token: ${{ secrets.RELEASE_TOKEN }}
+          files: ${{ matrix.archive }}
+          draft: true
+          fail_on_unmatched_files: true
