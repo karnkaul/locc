@@ -42,6 +42,8 @@ Linux kernel (40 million lines counted)
 ---------------------------------------------------------------------------
 | Totals       | 77,634 | 40,273,979 | 29,923,283 | 4,813,906 | 4,919,851 |
 +-------------------------------------------------------------------------+
+
+127.69s user 1.43s system 2264% cpu 5.701 total
 ```
 
 This repo
@@ -72,7 +74,7 @@ $ ./locc --log-level=info --sort-by=Category
 
 ```
 $ ./locc --help
-Usage: [OPTION]... [PATH]
+Usage: locc [OPTION]... [PATH]
 
 OPTIONS
   -e, --exclude
@@ -81,6 +83,8 @@ OPTIONS
         number of threads
   -s, --sort-by
         sort by (column name)
+  -d, --max-depth
+        max depth when recursing directories
   -r, --rulesets
         path to custom Rulesets JSON
       --no-excludes

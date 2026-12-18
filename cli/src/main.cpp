@@ -80,6 +80,7 @@ class App {
 				},
 			.program =
 				{
+					.name = "locc",
 					.version = build_version,
 				},
 		};
