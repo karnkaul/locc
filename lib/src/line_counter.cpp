@@ -76,12 +76,12 @@ void LineCounter::count_code() {
 }
 
 auto LineCounter::starts_with_line_comment() const -> bool {
-	klib_assert(has_comments());
+	klib_assert_debug(has_comments());
 	return !m_comments->line.empty() && m_line.starts_with(m_comments->line);
 }
 
 auto LineCounter::has_block_comment() const -> bool {
-	klib_assert(has_comments());
+	klib_assert_debug(has_comments());
 	return !m_comments->block.open.empty();
 }
 
@@ -118,7 +118,7 @@ auto LineCounter::consume_entire_line() -> bool {
 }
 
 auto LineCounter::ends_with_block_close() const -> bool {
-	klib_assert(has_comments());
+	klib_assert_debug(has_comments());
 	auto const i_start = m_line.find(m_comments->block.close);
 	if (i_start == std::string_view::npos) {
 		return false;

@@ -38,7 +38,7 @@ class LineCounter {
 
 	klib::log::Typed<LineCounter> m_log{};
 
-	klib::Ptr<Comments const> m_comments{};
+	Comments const* m_comments{};
 
 	Metrics m_metrics{};
 
