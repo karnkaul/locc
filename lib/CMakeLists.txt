@@ -1,36 +1,32 @@
-project(${package_name}-lib VERSION ${package_version})
+add_library(${package_name}-lib)
+add_library(${package_name}::${package_name}-lib ALIAS ${package_name}-lib)
 
-add_library(${PROJECT_NAME})
-add_library(${package_name}::${PROJECT_NAME} ALIAS ${PROJECT_NAME})
+target_compile_features(${package_name}-lib PUBLIC cxx_std_23)
 
-target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_23)
-
-target_link_libraries(${PROJECT_NAME} PUBLIC
+target_link_libraries(${package_name}-lib
+  PUBLIC
   klib::klib
+
+  PRIVATE
   djson::djson
 )
 
-target_include_directories(${PROJECT_NAME} PRIVATE
-  src
-)
+set(version_module public/build_version.cppm)
+configure_file(public/build_version.cppm.in ${version_module})
 
-set(version_header include/${package_name}/build_version.hpp)
-configure_file(src/build_version.hpp.in ${version_header} @ONLY)
+file(GLOB_RECURSE modules LIST_DIRECTORIES false "public/*.cppm" "private/*.cppm")
+file(GLOB_RECURSE sources LIST_DIRECTORIES false "src/*.cpp")
 
-file(GLOB_RECURSE headers LIST_DIRECTORIES false "include/*.hpp")
-
-target_sources(${PROJECT_NAME} PUBLIC FILE_SET HEADERS
+target_sources(${package_name}-lib PUBLIC FILE_SET CXX_MODULES
   BASE_DIRS
-  include
-  "${CMAKE_CURRENT_BINARY_DIR}/include"
+  "${CMAKE_CURRENT_SOURCE_DIR}"
+  "${CMAKE_CURRENT_BINARY_DIR}"
 
   FILES
-  ${headers}
-  "${CMAKE_CURRENT_BINARY_DIR}/${version_header}"
+  ${modules}
+  "${CMAKE_CURRENT_BINARY_DIR}/${version_module}"
 )
 
-file(GLOB_RECURSE sources LIST_DIRECTORIES false "src/*.[hc]pp")
-
-target_sources(${PROJECT_NAME} PRIVATE
+target_sources(${package_name}-lib PRIVATE
   ${sources}
 )

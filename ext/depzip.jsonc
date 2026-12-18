@@ -1,0 +1,16 @@
+{
+  "packages": [
+    {
+      "uri": "karnkaul/klib",
+      "branch": "feature/modules"
+    },
+    {
+      "uri": "karnkaul/djson",
+      "branch": "feature/modules"
+    },
+    {
+      "uri": "karnkaul/clap",
+      "branch": "feature/modules"
+    }
+  ]
+}

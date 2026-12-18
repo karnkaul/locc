@@ -2,13 +2,12 @@
 **/.vscode/*
 build/*
 out/*
-screenshots
 .cache
 .DS_Store
-
-**/test_src
+.clangd
 
 CMakeSettings.json
 compile_commands.json
 /CMakeUserPresets.json
+
 notes.txt
