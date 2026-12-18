@@ -1,4 +1,4 @@
-# Lines of Code Counter v0.5
+# Lines of Code Counter v0.6
 
 [![Build status](https://github.com/karnkaul/locc/actions/workflows/ci.yml/badge.svg)](https://github.com/karnkaul/locc/actions/workflows/ci.yml)
 
@@ -9,87 +9,98 @@
 Syntax:
 
 ```
-locc [OPTIONS...] [PATH(=.)]
+locc [OPTIONS...] [PATH]
 ```
 
 ## Output
 
 Examples of output:
 
-Linux kernel (38 million lines counted)
+Linux kernel (40 million lines counted)
 
 ```
-$ time ./locc linux/
 +-------------------------------------------------------------------------+
 | Category     |  Files |      Lines |       Code |  Comments |     Empty |
 ---------------------------------------------------------------------------
-| C Source     | 36,236 | 25,790,524 | 19,712,859 | 2,324,330 | 3,753,335 |
-| C/C++ Header | 27,531 | 10,561,465 |  8,387,779 | 1,357,596 |   816,090 |
-| YAML         |  5,329 |    607,444 |    479,939 |    24,166 |   103,339 |
-| JSON         |    983 |    585,490 |          0 |         0 |       943 |
-| Shell        |  1,012 |    200,532 |    139,031 |    24,734 |    36,767 |
-| Rust         |    338 |    135,991 |     89,251 |    35,290 |    11,450 |
-| Plain Text   |  1,035 |    117,769 |          0 |         0 |    21,986 |
-| Python       |    346 |    101,745 |     78,547 |     6,630 |    16,568 |
-| Makefile     |  3,303 |     91,383 |     62,197 |    13,270 |    15,916 |
-| XML          |     31 |     24,249 |     21,628 |     1,122 |     1,499 |
-| C++ Source   |      4 |      2,251 |      1,836 |        80 |       335 |
-| Markdown     |      6 |        634 |        475 |         0 |       159 |
-| C++ Header   |      2 |        127 |         63 |        43 |        21 |
-| HTML         |      2 |         36 |         30 |         0 |         6 |
-| INI          |      2 |         15 |          6 |         5 |         4 |
-| Total        | 76,160 | 38,219,655 | 28,973,641 | 3,787,266 | 4,778,418 |
+| C source     | 37,726 | 27,087,508 | 20,171,832 | 3,010,943 | 3,904,733 |
+| C/C++ header | 27,269 | 11,178,720 |  8,713,001 | 1,659,611 |   806,108 |
+| YAML         |  5,972 |    688,483 |    549,740 |    27,372 |   111,371 |
+| JSON         |  1,055 |    616,941 |          0 |         0 |         2 |
+| Shell        |  1,258 |    233,338 |    162,038 |    29,866 |    41,434 |
+| Rust         |    568 |    210,554 |    132,182 |    60,033 |    18,339 |
+| Python       |    456 |    135,667 |    105,999 |     7,801 |    21,867 |
+| Makefile     |  3,231 |     88,318 |     61,522 |    13,548 |    13,248 |
+| XML          |     32 |     26,348 |     23,109 |     1,722 |     1,517 |
+| Config       |     42 |      4,388 |      1,037 |     2,738 |       613 |
+| C++ source   |      5 |      2,412 |      1,949 |       107 |       356 |
+| Markdown     |      9 |        679 |        514 |         3 |       162 |
+| CSS          |      4 |        416 |        244 |       100 |        72 |
+| C++ header   |      2 |        125 |         59 |        47 |        19 |
+| HTML         |      2 |         34 |         25 |         5 |         4 |
+| Ruby         |      1 |         29 |         25 |         0 |         4 |
+| CMake        |      2 |         19 |          7 |        10 |         2 |
+---------------------------------------------------------------------------
+| Totals       | 77,634 | 40,273,979 | 29,923,283 | 4,813,906 | 4,919,851 |
 +-------------------------------------------------------------------------+
 
-./locc linux  1.56s user 0.51s system 780% cpu 0.266 total
+127.69s user 1.43s system 2264% cpu 5.701 total
 ```
 
-This repo (v0.5)
+This repo
 
 ```
-$ ./locc --log-level=info --heuristic=precision --threads=4 --sort-by=category
-[I] [locc::cli::App/00] log level set to: Info [20:57:48] [app.cpp:80]
-[I] [locc::cli::App/00] locc v0.5.1 [20:57:48] [app.cpp:81]
-[I] [locc::detail::(anonymous namespace)::Instance/00] threads: 4, Heuristic: Precision, flags: None [20:57:48] [instance.cpp:38]
-[I] [locc::detail::Executor/00] processing path: /home/karnage/cpp/locc [20:57:48] [executor.cpp:22]
-[I] [locc::detail::Executor/00] counted 52 files in 2ms [20:57:48] [executor.cpp:101]
+$ ./locc --log-level=info --sort-by=Category
+[I] [locc::Agent/00] locc v0.6.1 (threads: 24) [09:28:11] [agent.cpp:9]
+[I] [locc::Agent/00] Counted 27 files in 16ms [09:28:11] [agent.cpp:59]
 +-------------------------------------------------------+
 | Category   | Files | Lines |  Code | Comments | Empty |
 ---------------------------------------------------------
-| C++ Header |    24 |   639 |   458 |       74 |   134 |
-| C++ Source |    16 |   940 |   787 |       24 |   153 |
-| CMake      |     4 |    90 |    65 |        0 |    25 |
-| JSON       |     5 |   444 |     0 |        0 |     1 |
-| Markdown   |     1 |   118 |    90 |        0 |    28 |
-| Shell      |     2 |    36 |    22 |        2 |    12 |
-| Total      |    52 | 2,267 | 1,422 |      100 |   353 |
+| C++ module |     6 |   342 |   226 |       36 |    80 |
+| C++ source |     9 | 1,141 |   963 |        5 |   173 |
+| CMake      |     5 |    98 |    78 |        0 |    20 |
+| JSON       |     3 |   414 |   414 |        0 |     0 |
+| JSONC      |     1 |    16 |    16 |        0 |     0 |
+| Markdown   |     1 |   118 |    92 |        0 |    26 |
+| Shell      |     1 |    20 |    13 |        1 |     6 |
+| YAML       |     1 |     9 |     9 |        0 |     0 |
+---------------------------------------------------------
+| Totals     |    27 | 2,158 | 1,811 |       42 |   305 |
 +-------------------------------------------------------+
 ```
 
 ### Options
 
-`locc` supports a few options, as of v0.5.2:
+`locc` supports a few options, as of v0.6.1:
 
 ```
 $ ./locc --help
-lines of code counter
-Usage:
-  locc [OPTION...] [path(=)] 
-  locc <--help|--usage|--version>
+Usage: locc [OPTION]... [PATH]
 
 OPTIONS
-  -t, --threads                desired number of threads
-  -h, --heuristic              counting Heuristic (performance/precision)
-  -s, --spec-json              path to custom Specification JSON
-  -l, --log-level              logging level (error/warn/info/debug)
-      --sort-by                sort by (header name)
-  -d, --max-recurse-depth      max depth for recursive directory iteration
-      --no-code-families       no default Code Families
-      --no-text-categories     no default text Categories
-      --no-exclude-suffixes    no default exclude suffixes
-      --help                   display this help and exit
-      --usage                  print usage and exit
-      --version                print version text and exit
+  -e, --exclude
+        comma-separated list of exclude substrings
+  -t, --threads
+        number of threads
+  -s, --sort-by
+        sort by (column name)
+  -d, --max-depth
+        max depth when recursing directories
+  -r, --rulesets
+        path to custom Rulesets JSON
+      --no-excludes
+        remove built-in exclude substrings
+  -l, --log-level
+        log level [error|warn|info]
+  -p, --print-rulesets
+        print default Rulesets and exit
+      --version
+        display version and exit
+      --help
+        display this help and exit
+
+ARGUMENTS
+  PATH
+        path to file/directory
 ```
 
 ### Custom Specification
@@ -103,7 +114,8 @@ Use CMake and a preset / generator of your choice.
 ### Requirements
 
 - Desktop OS (`int main()` entrypoint)
-- CMake 3.24+
+- CMake 4.5+
+  - Generator with `import std` support
 - C++23 compiler (and stdlib)
 
 ## Contributing

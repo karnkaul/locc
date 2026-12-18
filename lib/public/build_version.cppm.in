@@ -1,7 +1,8 @@
-#pragma once
-#include "klib/version.hpp"
+export module locc.build_version;
 
-namespace locc {
+export import klib.core;
+
+export namespace locc {
 constexpr auto build_version_v = klib::Version{
 	.major = @PROJECT_VERSION_MAJOR@,
 	.minor = @PROJECT_VERSION_MINOR@,
